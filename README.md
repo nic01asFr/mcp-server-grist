@@ -91,7 +91,7 @@ Without `GRIST_API_URL`, the image uses `https://grist.numerique.gouv.fr/api`. I
 
 `docker compose up` starts a stdio and an HTTP service, configured from `.env`.
 
-## Available tools
+## Tools
 
 The server exposes 54 tools. The [tools reference](https://github.com/nic01asFr/mcp-server-grist/blob/official/docs/tools-reference.mdx) lists the parameters of each one.
 
