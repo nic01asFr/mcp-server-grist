@@ -36,6 +36,36 @@ import generate_tools_reference as ref  # noqa: E402  (collect_tools, tool_param
 ORDRE_VERBES = ["presenter", "configurer", "creer", "editer", "structurer",
                 "personnaliser", "publier", "exploiter", "recolter", "traiter"]
 # Ordre d'affichage sur la page : du plus courant au plus rare
+# Le thème maison et ses polices sont servis par le hub (même origine que cette page) : une seule copie, la référence.
+THEME_MAISON = "https://nic01asfr.github.io/ds/"
+# Logos monochromes des technologies, copie à l'identique de ds/etiquettes.json du hub.
+ETIQUETTES = json.loads((Path(__file__).resolve().parent / "etiquettes.json").read_text(encoding="utf-8"))
+# Fichiers de site/ posés à la main (non générés), gardés tels quels : l'image de partage.
+STATIQUES = {"og.png"}
+MARQUE = ('<svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true">'
+          '<rect x="1" y="1" width="8" height="8" rx="1.5" fill="var(--marque-coin)"/>'
+          '<rect x="11" y="1" width="8" height="8" rx="1.5" fill="var(--marque-principale)"/>'
+          '<rect x="1" y="11" width="8" height="8" rx="1.5" fill="var(--marque-principale)"/>'
+          '<rect x="11" y="11" width="8" height="8" rx="1.5" fill="var(--marque-principale)" opacity=".55"/></svg>')
+
+
+def logo(cle):
+    t = ETIQUETTES[cle]
+    return f'<svg viewBox="{t["vb"]}" width="16" height="16" aria-hidden="true" role="img"><title>{e(t["nom"])}</title>{t["svg"]}</svg>'
+
+
+def entete(langue, t, autre):
+    """En-tête commun des vitrines du hub : la marque renvoie au hub, puis le nom du projet et ses technologies."""
+    hub = "https://nic01asfr.github.io/" + ("" if langue == "fr" else "en/")
+    return (f'<header class="v-entete"><div class="v-l"><a class="v-marque" href="{hub}">{MARQUE}<span>nic01asFr</span></a>'
+            f'<span class="v-nom">mcp-server-grist {logo("grist")}{logo("mcp")}</span>'
+            f'<nav class="v-menu" aria-label="{"Sections" if langue == "fr" else "Sections"}">'
+            f'<a href="#publics">{e(t["publics_titre"])}</a><a href="#installer">{e(t["installer_titre"])}</a>'
+            f'<a href="#outils">{e(t["outils_titre"])}</a>'
+            f'<a class="v-langue" href="{e(autre)}" hreflang="{"en" if langue == "fr" else "fr"}">{"English" if langue == "fr" else "Français"}</a>'
+            f'</nav></div></header>')
+
+
 ORDRE_PAGE = ["exploiter", "structurer", "editer", "creer", "configurer"]
 # Préfixes d'outils qui n'écrivent jamais rien : garde-fou contre un oubli dans "ecrit"
 PREFIXES_LECTURE = ("list_", "describe_", "get_", "filter_", "execute_", "validate_",
@@ -277,67 +307,83 @@ def e(texte):
 
 def variables_themes(theme):
     """Variables CSS : thème par défaut sur :root, les autres sur :root[data-theme=…], en clair et en sombre."""
-    var = lambda p: " ".join(f"--{k}: {v};" for k, v in p.items())  # noqa: E731
+    # Les couleurs de chaque thème deviennent les variables --kit-* du design system maison.
+    noms = {"fond": "fond", "surface": "surface", "surface-2": "surface-2", "texte": "texte", "texte-2": "texte-2",
+            "bord": "bord", "accent": "accent", "bouton": "action", "bouton-texte": "action-texte"}
+    var = lambda p: " ".join(f"--kit-{noms[k]}: {v};" for k, v in p.items())  # noqa: E731
     lignes = []
     for cle, t in theme["themes"].items():
-        sel = ":root" if cle == theme["defaut"] else f':root[data-theme="{cle}"]'
+        # Même spécificité que les règles de maison.css (:not([data-mode])), au moins : la page l'emporte.
+        sel = ':root[data-pack="maison"]:not([data-mode])' if cle == theme["defaut"] else f':root[data-pack="maison"][data-theme="{cle}"]:not([data-mode])'
         lignes.append(f"{sel} {{ {var(t['clair'])} }}")
         lignes.append(f"@media (prefers-color-scheme: dark) {{ {sel} {{ {var(t['sombre'])} }} }}")
     return "\n".join(lignes)
 
 
 def css(theme):
-    """Feuille de style : les thèmes de docs/vitrine.json (défaut : grist.numerique.gouv.fr)."""
+    """Feuille de style : thème maison (servi par le hub), couleurs des thèmes de docs/vitrine.json en --kit-*."""
     return f"""
 {variables_themes(theme)}
+:root {{ --marque-principale: #3E5DE7; --marque-coin: #16B378; color-scheme: light dark; }}
 * {{ box-sizing: border-box; }}
-body {{ margin: 0; background: var(--fond); color: var(--texte);
-  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }}
-a {{ color: var(--accent); }}
-.bouton.creux, h3 a {{ color: var(--texte); }}
+body {{ margin: 0; background: var(--kit-fond); color: var(--kit-texte);
+  font-family: var(--ff-texte); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }}
+a {{ color: var(--kit-accent); text-underline-offset: 3px; }}
+a:focus-visible, button:focus-visible {{ outline: 2px solid var(--kit-focus); outline-offset: 2px; }}
+.bouton.creux, h3 a {{ color: var(--kit-texte); }}
+.v-entete {{ position: sticky; top: 0; z-index: 5; background: var(--kit-fond); border-bottom: 1px solid var(--kit-bord); }}
+.v-entete .v-l {{ max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; gap: .75rem; min-height: 64px; flex-wrap: wrap; }}
+.v-marque, .v-nom {{ display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-family: var(--ff-titre); font-weight: 700; font-size: 1.125rem; color: var(--kit-texte); text-decoration: none; }}
+.v-nom {{ padding-left: .75rem; border-left: 1px solid var(--kit-bord); }}
+.v-nom svg {{ color: var(--kit-texte-2); }}
+.v-menu {{ display: flex; gap: .25rem; margin-left: auto; flex-wrap: wrap; align-items: center; }}
+.v-menu a {{ display: inline-flex; align-items: center; min-height: 44px; padding: 0 .75rem; color: var(--kit-texte-2); text-decoration: none; font-size: .875rem; font-weight: 700; border-radius: var(--rayon-moyen); }}
+.v-menu a:hover {{ color: var(--kit-texte); background: var(--kit-surface-2); }}
+.v-menu a.v-langue {{ border: 1px solid var(--kit-bord); color: var(--kit-texte); }}
+@media (max-width: 40rem) {{ .v-menu {{ margin-left: 0; width: 100%; }} }}
 main {{ max-width: 60rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }}
-h1, h2, h3 {{ font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0; }}
+h1, h2, h3 {{ font-family: var(--ff-titre); font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0; }}
 h1 {{ font-size: clamp(2.2rem, 6vw, 3.4rem); letter-spacing: -.01em; }}
 h2 {{ font-size: 1.5rem; margin-bottom: 1rem; }}
 h3 {{ font-size: 1.1rem; margin-bottom: .5rem; }}
-p {{ margin: 0 0 1rem; color: var(--texte-2); }}
-section {{ margin-top: 4rem; }}
-.eyebrow {{ font-size: .875rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 1.4rem; }}
+p {{ margin: 0 0 1rem; color: var(--kit-texte-2); }}
+section {{ margin-top: 4rem; scroll-margin-top: 80px; }}
+.eyebrow {{ font-size: .875rem; letter-spacing: .08em; text-transform: uppercase; color: var(--kit-accent); font-weight: 700; margin-bottom: 1.4rem; }}
 .pitch {{ font-size: 1.15rem; max-width: 42rem; margin-top: 1.2rem; }}
 .tags {{ display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0; }}
-.tag {{ font-size: .875rem; padding: .2rem .6rem; border-radius: 999px; border: 1px solid var(--bord); color: var(--texte-2); }}
-.faits {{ display: flex; flex-wrap: wrap; gap: 1.4rem; font-size: .88rem; color: var(--texte-2); margin: 1.4rem 0; }}
-.faits b {{ color: var(--texte); font-weight: 600; }}
+.tag {{ font-size: .875rem; padding: .2rem .6rem; border-radius: var(--rayon-pastille); border: 1px solid var(--kit-bord); color: var(--kit-texte-2); }}
+.faits {{ display: flex; flex-wrap: wrap; gap: 1.4rem; font-size: .9rem; color: var(--kit-texte-2); margin: 1.4rem 0; }}
+.faits b {{ color: var(--kit-texte); font-weight: 600; }}
 .boutons {{ display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem; }}
-.bouton {{ display: inline-block; padding: .55rem 1rem; border-radius: 6px; text-decoration: none; font-size: .92rem;
-  background: var(--bouton); color: var(--bouton-texte); font-weight: 600; }}
-.bouton.creux {{ background: transparent; color: var(--texte); border: 1px solid var(--bord); }}
-.themes {{ display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: 1rem; font-size: .875rem; color: var(--texte-2); }}
+.bouton {{ display: inline-flex; align-items: center; min-height: 44px; padding: .55rem 1.1rem; border-radius: var(--rayon-moyen); text-decoration: none; font-size: 1rem;
+  background: var(--kit-action); color: var(--kit-action-texte); font-weight: 700; border: 1px solid var(--kit-action); }}
+.bouton.creux {{ background: transparent; color: var(--kit-texte); border: 1px solid var(--kit-bord-champ); font-weight: 600; }}
+.themes {{ display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: 1rem; font-size: .875rem; color: var(--kit-texte-2); }}
 .themes[hidden] {{ display: none; }}
-.themes button {{ font: inherit; padding: .2rem .7rem; border-radius: 999px; border: 1px solid var(--bord);
-  background: transparent; color: var(--texte); cursor: pointer; }}
-.themes button[aria-pressed="true"] {{ background: var(--bouton); color: var(--bouton-texte); border-color: var(--bouton); }}
+.themes button {{ font: inherit; min-height: 44px; padding: .2rem .9rem; border-radius: var(--rayon-pastille); border: 1px solid var(--kit-bord-champ);
+  background: transparent; color: var(--kit-texte); cursor: pointer; }}
+.themes button[aria-pressed="true"] {{ background: var(--kit-action); color: var(--kit-action-texte); border-color: var(--kit-action); }}
 .grille {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }}
-.carte {{ background: var(--surface); border: 1px solid var(--bord); border-radius: 8px; padding: 1.2rem; }}
+.carte {{ background: var(--kit-surface); border: 1px solid var(--kit-bord); border-radius: var(--rayon-moyen); padding: 1.2rem; }}
 .carte p {{ margin: 0; }}
-pre {{ background: var(--surface-2); border: 1px solid var(--bord); border-radius: 6px; padding: .9rem 1rem;
-  overflow-x: auto; font-size: .875rem; line-height: 1.5; }}
-code {{ font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: .85em; }}
-p code, li code, td code {{ background: var(--surface); border: 1px solid var(--bord); border-radius: 4px; padding: .1rem .35rem; }}
+pre {{ background: var(--kit-surface-2); border: 1px solid var(--kit-bord); border-radius: var(--rayon-moyen); padding: .9rem 1rem;
+  overflow-x: auto; font-size: .875rem; line-height: 1.5; color: var(--kit-texte); }}
+code {{ font-family: var(--ff-chiffres, ui-monospace, monospace); font-size: .9em; }}
+p code, li code, td code {{ background: var(--kit-surface); border: 1px solid var(--kit-bord); border-radius: var(--rayon-petit); padding: .1rem .35rem; }}
 .tableau {{ overflow-x: auto; }}
 .grille > *, main > section > div {{ min-width: 0; }}
 pre {{ max-width: 100%; }}
 table {{ width: 100%; border-collapse: collapse; font-size: .92rem; }}
-th, td {{ text-align: left; vertical-align: top; padding: .6rem .5rem; border-bottom: 1px solid var(--bord); }}
+th, td {{ text-align: left; vertical-align: top; padding: .6rem .5rem; border-bottom: 1px solid var(--kit-bord); }}
 th {{ font-weight: 600; }}
-td {{ color: var(--texte-2); }}
-td:first-child {{ color: var(--texte); font-weight: 600; }}
+td {{ color: var(--kit-texte-2); }}
+td:first-child {{ color: var(--kit-texte); font-weight: 600; }}
 ul.outils {{ list-style: none; padding: 0; margin: 0 0 1.6rem; columns: 2 18rem; column-gap: 2rem; }}
-ul.outils li {{ break-inside: avoid; margin-bottom: .6rem; color: var(--texte-2); font-size: .92rem; }}
-ul.outils li code {{ color: var(--texte); }}
-ul.liste li {{ color: var(--texte-2); margin-bottom: .5rem; }}
-.pied {{ max-width: 60rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; border-top: 1px solid var(--bord);
-  font-size: .875rem; color: var(--texte-2); }}
+ul.outils li {{ break-inside: avoid; margin-bottom: .6rem; color: var(--kit-texte-2); font-size: .92rem; }}
+ul.outils li code {{ color: var(--kit-texte); }}
+ul.liste li {{ color: var(--kit-texte-2); margin-bottom: .5rem; }}
+.pied {{ max-width: 60rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; border-top: 1px solid var(--kit-bord);
+  font-size: .875rem; color: var(--kit-texte-2); }}
 """
 
 
@@ -403,12 +449,14 @@ def rendre_page(langue, fiche, commandes, source):
         f'<meta property="og:url" content="{e(url)}">',
         f'<meta property="og:title" content="{e(t["titre_page"])}">',
         f'<meta property="og:description" content="{e(t["description"])}">',
-        '<meta name="twitter:card" content="summary">',
+        f'<meta property="og:image" content="{e(base)}og.png">',
+        '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
+        '<meta name="twitter:card" content="summary_large_image">',
         f'<meta name="twitter:title" content="{e(t["titre_page"])}">',
         f'<meta name="twitter:description" content="{e(t["description"])}">',
     ])
     return f"""<!doctype html>
-<html lang="{langue}">
+<html lang="{langue}" data-pack="maison">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -416,10 +464,14 @@ def rendre_page(langue, fiche, commandes, source):
 <meta name="description" content="{e(t["description"])}">
 {meta}
 <script type="application/ld+json">{ld_json}</script>
+<link rel="preload" href="{THEME_MAISON}figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{THEME_MAISON}atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{THEME_MAISON}maison.css">
 <style>{css(source["theme"])}</style>
 <script>{script_theme(source["theme"])}</script>
 </head>
 <body>
+{entete(langue, t, autre)}
 <main>
 <p class="eyebrow">{e(t["eyebrow"])}</p>
 <h1>{e(t["h1"])}</h1>
@@ -431,11 +483,10 @@ def rendre_page(langue, fiche, commandes, source):
 <a class="bouton creux" href="{e(liens["depot"])}">{e(t["boutons"]["depot"])}</a>
 <a class="bouton creux" href="{e(liens["pypi"])}">{e(t["boutons"]["pypi"])}</a>
 <a class="bouton creux" href="{racine}llms.txt">{e(t["boutons"]["agents"])}</a>
-<a class="bouton creux" href="{e(autre)}" hreflang="{"en" if langue == "fr" else "fr"}">{e(t["boutons"]["autre_langue"])}</a>
 </div>
 {selecteur_theme(source["theme"], t, langue)}
 
-<section>
+<section id="publics">
 <h2>{e(t["publics_titre"])}</h2>
 <div class="grille">
 {publics}
@@ -466,7 +517,7 @@ def rendre_page(langue, fiche, commandes, source):
 </table></div>
 </section>
 
-<section>
+<section id="outils">
 <h2>{e(t["outils_titre"])}</h2>
 <p>{e(t["outils_intro"])} <a href="{e(liens["reference"])}">{e(liens["reference"].rsplit("/", 1)[-1])}</a></p>
 {chr(10).join(outils)}
@@ -556,7 +607,7 @@ def construire():
 def ecarts(fichiers):
     """Différences entre site/ et ce que le générateur produirait."""
     attendus = set(fichiers)
-    presents = {str(p.relative_to(SITE)) for p in SITE.rglob("*") if p.is_file()} if SITE.exists() else set()
+    presents = {str(p.relative_to(SITE)) for p in SITE.rglob("*") if p.is_file()} - STATIQUES if SITE.exists() else set()
     problemes = [f"manquant : {f}" for f in sorted(attendus - presents)]
     problemes += [f"en trop : {f}" for f in sorted(presents - attendus)]
     problemes += [f"pas à jour : {f}" for f in sorted(attendus & presents)
@@ -574,7 +625,7 @@ def main() -> int:
             return 1
         print("site/ à jour.")
         return 0
-    for f in {str(p.relative_to(SITE)) for p in SITE.rglob("*") if p.is_file()} - set(fichiers) if SITE.exists() else ():
+    for f in {str(p.relative_to(SITE)) for p in SITE.rglob("*") if p.is_file()} - set(fichiers) - STATIQUES if SITE.exists() else ():
         (SITE / f).unlink()
     for chemin, contenu in fichiers.items():
         cible = SITE / chemin
