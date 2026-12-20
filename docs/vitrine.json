@@ -190,11 +190,11 @@
     "Les exemples des commandes donnent l'entrée d'un appel minimal ; la sortie dépend du document et n'est pas reproduite."
   ],
   "fr": {
-    "titre_page": "mcp-server-grist — un assistant IA dans vos documents Grist",
-    "description": "Serveur MCP gratuit et open source pour Grist : un assistant IA comme Claude lit, interroge et structure vos documents Grist, sur toute instance, avec une simple clé API.",
+    "titre_page": "mcp-server-grist — un assistant IA dans les documents Grist",
+    "description": "Serveur MCP gratuit et open source pour Grist : un assistant IA comme Claude lit, interroge et structure les documents Grist, sur toute instance, avec une simple clé API.",
     "eyebrow": "Serveur MCP pour Grist",
-    "h1": "Un assistant IA qui travaille dans vos documents Grist",
-    "pitch": "mcp-server-grist relie un assistant IA (Claude, ou tout client compatible MCP) à l'API Grist. Vous lui demandez en langage courant de chercher une information, de compléter une table ou de créer une base complète avec ses relations : il le fait dans vos documents, avec vos droits.",
+    "h1": "Un assistant IA qui travaille dans les documents Grist",
+    "pitch": "mcp-server-grist relie un assistant IA (Claude, ou tout client compatible MCP) à l'API Grist. Une demande en langage courant suffit pour chercher une information, compléter une table ou créer une base complète avec ses relations : l'assistant le fait dans les documents, avec les droits de la personne qui l'utilise.",
     "instances": [
       "docs.getgrist.com",
       "grist.numerique.gouv.fr",
@@ -210,24 +210,24 @@
     "publics_titre": "Une porte d'entrée par public",
     "publics": [
       {
-        "qui": "Vous utilisez un assistant IA",
-        "texte": "Cette page : installation pas à pas, exemples de demandes, ce qu'il faut savoir avant de brancher vos données."
+        "qui": "Utilisateurs d'un assistant IA",
+        "texte": "Cette page : installation pas à pas, exemples de demandes, ce qu'il faut savoir avant de brancher des données."
       },
       {
-        "qui": "Vous développez",
+        "qui": "Développeurs",
         "texte": "Le README et la référence des 54 outils, avec tous leurs paramètres.",
         "lien": "readme_dev",
         "libelle": "README"
       },
       {
-        "qui": "Vous êtes un agent IA",
+        "qui": "Agents IA",
         "texte": "llms.txt, SKILL.md et la fiche de capacités : quels outils appeler, dans quel ordre, ce qu'ils écrivent.",
         "lien_local": "llms.txt",
         "libelle": "llms.txt"
       }
     ],
     "installer_titre": "Installer en une minute",
-    "installer_intro": "Il vous faut une clé API Grist (dans Grist : Paramètres du profil → API) et l'adresse de l'API de votre instance. Le serveur est lancé par uvx, sans installation préalable.",
+    "installer_intro": "Il faut une clé API Grist (dans Grist : Paramètres du profil → API) et l'adresse de l'API de l'instance. Le serveur est lancé par uvx, sans installation préalable.",
     "clients": [
       {
         "nom": "Claude Desktop",
@@ -250,7 +250,7 @@
         "code": "docker run -i --rm \\\n  -e GRIST_API_KEY=votre_clé_api \\\n  -e GRIST_API_URL=https://grist.numerique.gouv.fr/api \\\n  mcp/grist-mcp-server"
       }
     ],
-    "demandes_titre": "Ce que vous pouvez lui demander",
+    "demandes_titre": "Ce qu'on peut lui demander",
     "demandes": [
       "« Dans le document Suivi des chantiers, quels chantiers sont en retard ce mois-ci ? »",
       "« Crée une table Projets et une table Tâches reliées entre elles, avec un statut à choix. »",
@@ -297,9 +297,9 @@
       "editer": "Modifier les données et les documents",
       "configurer": "Droits d'accès et webhooks"
     },
-    "savoir_titre": "À savoir avant de brancher vos données",
+    "savoir_titre": "À savoir avant de brancher des données",
     "savoir": [
-      "L'assistant agit avec votre clé API : il peut faire tout ce que vous pouvez faire dans Grist, y compris supprimer. Utilisez une clé d'un compte aux droits adaptés.",
+      "L'assistant agit avec la clé API fournie : il peut faire tout ce que son compte peut faire dans Grist, y compris supprimer. Mieux vaut une clé d'un compte aux droits adaptés.",
       "Les requêtes SQL sont limitées à la lecture.",
       "En mode HTTP, le serveur n'authentifie pas ses clients : gardez-le sur 127.0.0.1 ou derrière un proxy authentifié.",
       "Relancer la création d'un schéma ne crée rien en double : les tables existantes ne sont pas modifiées."
@@ -332,11 +332,11 @@
     "theme_libelle": "Couleurs"
   },
   "en": {
-    "titre_page": "mcp-server-grist — an AI assistant in your Grist documents",
-    "description": "Free and open source MCP server for Grist: an AI assistant such as Claude reads, queries and structures your Grist documents, on any instance, with a simple API key.",
+    "titre_page": "mcp-server-grist — an AI assistant in Grist documents",
+    "description": "Free and open source MCP server for Grist: an AI assistant such as Claude reads, queries and structures Grist documents, on any instance, with a simple API key.",
     "eyebrow": "MCP server for Grist",
-    "h1": "An AI assistant that works in your Grist documents",
-    "pitch": "mcp-server-grist connects an AI assistant (Claude, or any MCP-compatible client) to the Grist API. Ask it in plain language to find information, fill in a table or create a complete database with its relations: it does so in your documents, with your permissions.",
+    "h1": "An AI assistant that works in Grist documents",
+    "pitch": "mcp-server-grist connects an AI assistant (Claude, or any MCP-compatible client) to the Grist API. A plain-language request is enough to find information, fill in a table or create a complete database with its relations: the assistant does it in the documents, with the permissions of the person using it.",
     "instances": [
       "docs.getgrist.com",
       "grist.numerique.gouv.fr",
@@ -352,24 +352,24 @@
     "publics_titre": "One entry point per audience",
     "publics": [
       {
-        "qui": "You use an AI assistant",
-        "texte": "This page: step-by-step setup, example requests, what to know before connecting your data."
+        "qui": "AI assistant users",
+        "texte": "This page: step-by-step setup, example requests, what to know before connecting data."
       },
       {
-        "qui": "You are a developer",
+        "qui": "Developers",
         "texte": "The README and the reference of the 54 tools, with all their parameters.",
         "lien": "readme_dev",
         "libelle": "README"
       },
       {
-        "qui": "You are an AI agent",
+        "qui": "AI agents",
         "texte": "llms.txt, SKILL.md and the capability sheet: which tools to call, in which order, what they write.",
         "lien_local": "llms.txt",
         "libelle": "llms.txt"
       }
     ],
     "installer_titre": "Set up in one minute",
-    "installer_intro": "You need a Grist API key (in Grist: Profile settings → API) and the API address of your instance. uvx runs the server, no installation needed.",
+    "installer_intro": "A Grist API key is needed (in Grist: Profile settings → API), along with the API address of the instance. uvx runs the server, no installation needed.",
     "clients": [
       {
         "nom": "Claude Desktop",
@@ -392,7 +392,7 @@
         "code": "docker run -i --rm \\\n  -e GRIST_API_KEY=your_api_key \\\n  -e GRIST_API_URL=https://docs.getgrist.com/api \\\n  mcp/grist-mcp-server"
       }
     ],
-    "demandes_titre": "What you can ask",
+    "demandes_titre": "What it can be asked",
     "demandes": [
       "“In the Site tracking document, which sites are late this month?”",
       "“Create a Projects table and a Tasks table linked together, with a status choice column.”",
@@ -439,9 +439,9 @@
       "editer": "Edit data and documents",
       "configurer": "Access rights and webhooks"
     },
-    "savoir_titre": "Before connecting your data",
+    "savoir_titre": "Before connecting data",
     "savoir": [
-      "The assistant acts with your API key: it can do anything you can do in Grist, including deleting. Use a key from an account with suitable permissions.",
+      "The assistant acts with the API key provided: it can do anything its account can do in Grist, including deleting. A key from an account with suitable permissions is preferable.",
       "SQL queries are read-only.",
       "In HTTP mode, the server does not authenticate its clients: keep it on 127.0.0.1 or behind an authenticated proxy.",
       "Re-running a schema creation creates nothing twice: existing tables are left untouched."

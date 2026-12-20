@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>mcp-server-grist — un assistant IA dans vos documents Grist</title>
-<meta name="description" content="Serveur MCP gratuit et open source pour Grist : un assistant IA comme Claude lit, interroge et structure vos documents Grist, sur toute instance, avec une simple clé API.">
+<title>mcp-server-grist — un assistant IA dans les documents Grist</title>
+<meta name="description" content="Serveur MCP gratuit et open source pour Grist : un assistant IA comme Claude lit, interroge et structure les documents Grist, sur toute instance, avec une simple clé API.">
 <link rel="canonical" href="https://nic01asfr.github.io/mcp-server-grist/">
 <link rel="alternate" hreflang="fr" href="https://nic01asfr.github.io/mcp-server-grist/">
 <link rel="alternate" hreflang="en" href="https://nic01asfr.github.io/mcp-server-grist/en/">
@@ -14,12 +14,12 @@
 <meta property="og:site_name" content="mcp-server-grist">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://nic01asfr.github.io/mcp-server-grist/">
-<meta property="og:title" content="mcp-server-grist — un assistant IA dans vos documents Grist">
-<meta property="og:description" content="Serveur MCP gratuit et open source pour Grist : un assistant IA comme Claude lit, interroge et structure vos documents Grist, sur toute instance, avec une simple clé API.">
+<meta property="og:title" content="mcp-server-grist — un assistant IA dans les documents Grist">
+<meta property="og:description" content="Serveur MCP gratuit et open source pour Grist : un assistant IA comme Claude lit, interroge et structure les documents Grist, sur toute instance, avec une simple clé API.">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="mcp-server-grist — un assistant IA dans vos documents Grist">
-<meta name="twitter:description" content="Serveur MCP gratuit et open source pour Grist : un assistant IA comme Claude lit, interroge et structure vos documents Grist, sur toute instance, avec une simple clé API.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "mcp-server-grist", "description": "Serveur MCP gratuit et open source pour Grist : un assistant IA comme Claude lit, interroge et structure vos documents Grist, sur toute instance, avec une simple clé API.", "url": "https://nic01asfr.github.io/mcp-server-grist/", "inLanguage": "fr", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux", "softwareVersion": "0.2.2", "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "sameAs": ["https://github.com/nic01asFr/mcp-server-grist", "https://pypi.org/project/mcp-server-grist/"]}</script>
+<meta name="twitter:title" content="mcp-server-grist — un assistant IA dans les documents Grist">
+<meta name="twitter:description" content="Serveur MCP gratuit et open source pour Grist : un assistant IA comme Claude lit, interroge et structure les documents Grist, sur toute instance, avec une simple clé API.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "mcp-server-grist", "description": "Serveur MCP gratuit et open source pour Grist : un assistant IA comme Claude lit, interroge et structure les documents Grist, sur toute instance, avec une simple clé API.", "url": "https://nic01asfr.github.io/mcp-server-grist/", "inLanguage": "fr", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux", "softwareVersion": "0.2.2", "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "sameAs": ["https://github.com/nic01asFr/mcp-server-grist", "https://pypi.org/project/mcp-server-grist/"]}</script>
 <style>
 :root { --fond: #FFFFFF; --surface: #FFFFFF; --surface-2: #F6F8F9; --texte: #222631; --texte-2: #555E74; --bord: #CFD5DE; --accent: #3E5DE7; --bouton: #3E5DE7; --bouton-texte: #FFFFFF; }
 @media (prefers-color-scheme: dark) { :root { --fond: #181B24; --surface: #222631; --surface-2: #222631; --texte: #EEF1F4; --texte-2: #DFE2EA; --bord: #4A5267; --accent: #A2B6FF; --bouton: #2845C1; --bouton-texte: #EDF0FF; } }
@@ -37,17 +37,17 @@ h2 { font-size: 1.5rem; margin-bottom: 1rem; }
 h3 { font-size: 1.1rem; margin-bottom: .5rem; }
 p { margin: 0 0 1rem; color: var(--texte-2); }
 section { margin-top: 4rem; }
-.eyebrow { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 1.4rem; }
+.eyebrow { font-size: .875rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 1.4rem; }
 .pitch { font-size: 1.15rem; max-width: 42rem; margin-top: 1.2rem; }
 .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0; }
-.tag { font-size: .78rem; padding: .2rem .6rem; border-radius: 999px; border: 1px solid var(--bord); color: var(--texte-2); }
+.tag { font-size: .875rem; padding: .2rem .6rem; border-radius: 999px; border: 1px solid var(--bord); color: var(--texte-2); }
 .faits { display: flex; flex-wrap: wrap; gap: 1.4rem; font-size: .88rem; color: var(--texte-2); margin: 1.4rem 0; }
 .faits b { color: var(--texte); font-weight: 600; }
 .boutons { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem; }
 .bouton { display: inline-block; padding: .55rem 1rem; border-radius: 6px; text-decoration: none; font-size: .92rem;
   background: var(--bouton); color: var(--bouton-texte); font-weight: 600; }
 .bouton.creux { background: transparent; color: var(--texte); border: 1px solid var(--bord); }
-.themes { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: 1rem; font-size: .82rem; color: var(--texte-2); }
+.themes { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: 1rem; font-size: .875rem; color: var(--texte-2); }
 .themes[hidden] { display: none; }
 .themes button { font: inherit; padding: .2rem .7rem; border-radius: 999px; border: 1px solid var(--bord);
   background: transparent; color: var(--texte); cursor: pointer; }
@@ -56,7 +56,7 @@ section { margin-top: 4rem; }
 .carte { background: var(--surface); border: 1px solid var(--bord); border-radius: 8px; padding: 1.2rem; }
 .carte p { margin: 0; }
 pre { background: var(--surface-2); border: 1px solid var(--bord); border-radius: 6px; padding: .9rem 1rem;
-  overflow-x: auto; font-size: .82rem; line-height: 1.5; }
+  overflow-x: auto; font-size: .875rem; line-height: 1.5; }
 code { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: .85em; }
 p code, li code, td code { background: var(--surface); border: 1px solid var(--bord); border-radius: 4px; padding: .1rem .35rem; }
 .tableau { overflow-x: auto; }
@@ -72,15 +72,15 @@ ul.outils li { break-inside: avoid; margin-bottom: .6rem; color: var(--texte-2);
 ul.outils li code { color: var(--texte); }
 ul.liste li { color: var(--texte-2); margin-bottom: .5rem; }
 .pied { max-width: 60rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; border-top: 1px solid var(--bord);
-  font-size: .85rem; color: var(--texte-2); }
+  font-size: .875rem; color: var(--texte-2); }
 </style>
 <script>(function () { try { var t = localStorage.getItem('mcp-server-grist-theme'); if (["grist", "suite"].indexOf(t) >= 0 && t !== 'suite') document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();</script>
 </head>
 <body>
 <main>
 <p class="eyebrow">Serveur MCP pour Grist</p>
-<h1>Un assistant IA qui travaille dans vos documents Grist</h1>
-<p class="pitch">mcp-server-grist relie un assistant IA (Claude, ou tout client compatible MCP) à l&#x27;API Grist. Vous lui demandez en langage courant de chercher une information, de compléter une table ou de créer une base complète avec ses relations : il le fait dans vos documents, avec vos droits.</p>
+<h1>Un assistant IA qui travaille dans les documents Grist</h1>
+<p class="pitch">mcp-server-grist relie un assistant IA (Claude, ou tout client compatible MCP) à l&#x27;API Grist. Une demande en langage courant suffit pour chercher une information, compléter une table ou créer une base complète avec ses relations : l&#x27;assistant le fait dans les documents, avec les droits de la personne qui l&#x27;utilise.</p>
 <div class="tags"><span class="tag">docs.getgrist.com</span><span class="tag">grist.numerique.gouv.fr</span><span class="tag">grist.incubateur.anct.gouv.fr</span><span class="tag">Grist auto-hébergé</span></div>
 <p class="faits"><span><b>v0.2.2</b></span><span><b>54</b> outils</span><span>Python 3.10+</span><span>MIT</span></p>
 <div class="boutons">
@@ -96,15 +96,15 @@ ul.liste li { color: var(--texte-2); margin-bottom: .5rem; }
 <section>
 <h2>Une porte d&#x27;entrée par public</h2>
 <div class="grille">
-<div class="carte"><h3>Vous utilisez un assistant IA</h3><p>Cette page : installation pas à pas, exemples de demandes, ce qu&#x27;il faut savoir avant de brancher vos données.</p></div>
-<div class="carte"><h3>Vous développez</h3><p>Le README et la référence des 54 outils, avec tous leurs paramètres.</p><p><a href="https://github.com/nic01asFr/mcp-server-grist/blob/official/README.md">README</a></p></div>
-<div class="carte"><h3>Vous êtes un agent IA</h3><p>llms.txt, SKILL.md et la fiche de capacités : quels outils appeler, dans quel ordre, ce qu&#x27;ils écrivent.</p><p><a href="llms.txt">llms.txt</a></p></div>
+<div class="carte"><h3>Utilisateurs d&#x27;un assistant IA</h3><p>Cette page : installation pas à pas, exemples de demandes, ce qu&#x27;il faut savoir avant de brancher des données.</p></div>
+<div class="carte"><h3>Développeurs</h3><p>Le README et la référence des 54 outils, avec tous leurs paramètres.</p><p><a href="https://github.com/nic01asFr/mcp-server-grist/blob/official/README.md">README</a></p></div>
+<div class="carte"><h3>Agents IA</h3><p>llms.txt, SKILL.md et la fiche de capacités : quels outils appeler, dans quel ordre, ce qu&#x27;ils écrivent.</p><p><a href="llms.txt">llms.txt</a></p></div>
 </div>
 </section>
 
 <section id="installer">
 <h2>Installer en une minute</h2>
-<p>Il vous faut une clé API Grist (dans Grist : Paramètres du profil → API) et l&#x27;adresse de l&#x27;API de votre instance. Le serveur est lancé par uvx, sans installation préalable.</p>
+<p>Il faut une clé API Grist (dans Grist : Paramètres du profil → API) et l&#x27;adresse de l&#x27;API de l&#x27;instance. Le serveur est lancé par uvx, sans installation préalable.</p>
 <div><h3>Claude Desktop</h3><p>Ajoutez ceci au fichier claude_desktop_config.json, puis redémarrez Claude.</p><pre><code>{
   &quot;mcpServers&quot;: {
     &quot;grist&quot;: {
@@ -129,7 +129,7 @@ ul.liste li { color: var(--texte-2); margin-bottom: .5rem; }
 </section>
 
 <section>
-<h2>Ce que vous pouvez lui demander</h2>
+<h2>Ce qu&#x27;on peut lui demander</h2>
 <ul class="liste">
 <li>« Dans le document Suivi des chantiers, quels chantiers sont en retard ce mois-ci ? »</li><li>« Crée une table Projets et une table Tâches reliées entre elles, avec un statut à choix. »</li><li>« Ajoute ces trois contacts à la table Partenaires. »</li><li>« Exporte la table Inscriptions en Excel. »</li><li>« Qui a accès au document Budget, et avec quels droits ? »</li>
 </ul>
@@ -224,9 +224,9 @@ ul.liste li { color: var(--texte-2); margin-bottom: .5rem; }
 </section>
 
 <section>
-<h2>À savoir avant de brancher vos données</h2>
+<h2>À savoir avant de brancher des données</h2>
 <ul class="liste">
-<li>L&#x27;assistant agit avec votre clé API : il peut faire tout ce que vous pouvez faire dans Grist, y compris supprimer. Utilisez une clé d&#x27;un compte aux droits adaptés.</li><li>Les requêtes SQL sont limitées à la lecture.</li><li>En mode HTTP, le serveur n&#x27;authentifie pas ses clients : gardez-le sur 127.0.0.1 ou derrière un proxy authentifié.</li><li>Relancer la création d&#x27;un schéma ne crée rien en double : les tables existantes ne sont pas modifiées.</li>
+<li>L&#x27;assistant agit avec la clé API fournie : il peut faire tout ce que son compte peut faire dans Grist, y compris supprimer. Mieux vaut une clé d&#x27;un compte aux droits adaptés.</li><li>Les requêtes SQL sont limitées à la lecture.</li><li>En mode HTTP, le serveur n&#x27;authentifie pas ses clients : gardez-le sur 127.0.0.1 ou derrière un proxy authentifié.</li><li>Relancer la création d&#x27;un schéma ne crée rien en double : les tables existantes ne sont pas modifiées.</li>
 </ul>
 </section>
 
