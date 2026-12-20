@@ -3,8 +3,8 @@
   "base": "https://nic01asfr.github.io/mcp-server-grist/",
   "widget": "mcp-server-grist",
   "theme": {
-    "_source": "Deux thèmes, contrastes vérifiés par tests/test_site.py. « suite » : couleurs de grist.numerique.gouv.fr (custom.css de l'instance, palette uikit de La Suite numérique, relevée le 8 novembre 2026), sans la police Marianne, réservée aux sites de l'État. « grist » : thème du kit Widgets-Grist (kit-theme/0.1, paquet grist), couleurs de getgrist.com.",
-    "defaut": "suite",
+    "_source": "Deux thèmes, contrastes vérifiés par tests/test_site.py. « suite » : couleurs de grist.numerique.gouv.fr (custom.css de l'instance, palette uikit de La Suite numérique, relevée le 8 novembre 2026), sans la police Marianne, réservée aux sites de l'État. « grist » : thème du kit Widgets-Grist (kit-theme/0.1, paquet grist), couleurs de getgrist.com. Thème par défaut : « grist » (design system maison : un service qui vit dans Grist prend la couleur de Grist). Les couleurs sont posées sur les variables --kit-* du thème maison, servi par le hub.",
+    "defaut": "grist",
     "police": "systeme",
     "themes": {
       "suite": {
@@ -232,12 +232,12 @@
       {
         "nom": "Claude Desktop",
         "texte": "Ajoutez ceci au fichier claude_desktop_config.json, puis redémarrez Claude.",
-        "code": "{\n  \"mcpServers\": {\n    \"grist\": {\n      \"command\": \"uvx\",\n      \"args\": [\"mcp-server-grist\"],\n      \"env\": {\n        \"GRIST_API_KEY\": \"votre_clé_api\",\n        \"GRIST_API_URL\": \"https://grist.numerique.gouv.fr/api\"\n      }\n    }\n  }\n}"
+        "code": "{\n  \"mcpServers\": {\n    \"grist\": {\n      \"command\": \"uvx\",\n      \"args\": [\"mcp-server-grist\"],\n      \"env\": {\n        \"GRIST_API_KEY\": \"CLE_API_GRIST\",\n        \"GRIST_API_URL\": \"https://grist.numerique.gouv.fr/api\"\n      }\n    }\n  }\n}"
       },
       {
         "nom": "Claude Code",
         "texte": "Une commande dans le terminal.",
-        "code": "claude mcp add grist \\\n  -e GRIST_API_KEY=votre_clé_api \\\n  -e GRIST_API_URL=https://grist.numerique.gouv.fr/api \\\n  -- uvx mcp-server-grist"
+        "code": "claude mcp add grist \\\n  -e GRIST_API_KEY=CLE_API_GRIST \\\n  -e GRIST_API_URL=https://grist.numerique.gouv.fr/api \\\n  -- uvx mcp-server-grist"
       },
       {
         "nom": "Autre client MCP",
@@ -247,7 +247,7 @@
       {
         "nom": "Docker",
         "texte": "Pour un déploiement isolé.",
-        "code": "docker run -i --rm \\\n  -e GRIST_API_KEY=votre_clé_api \\\n  -e GRIST_API_URL=https://grist.numerique.gouv.fr/api \\\n  mcp/grist-mcp-server"
+        "code": "docker run -i --rm \\\n  -e GRIST_API_KEY=CLE_API_GRIST \\\n  -e GRIST_API_URL=https://grist.numerique.gouv.fr/api \\\n  mcp/grist-mcp-server"
       }
     ],
     "demandes_titre": "Ce qu'on peut lui demander",
@@ -374,12 +374,12 @@
       {
         "nom": "Claude Desktop",
         "texte": "Add this to claude_desktop_config.json, then restart Claude.",
-        "code": "{\n  \"mcpServers\": {\n    \"grist\": {\n      \"command\": \"uvx\",\n      \"args\": [\"mcp-server-grist\"],\n      \"env\": {\n        \"GRIST_API_KEY\": \"your_api_key\",\n        \"GRIST_API_URL\": \"https://docs.getgrist.com/api\"\n      }\n    }\n  }\n}"
+        "code": "{\n  \"mcpServers\": {\n    \"grist\": {\n      \"command\": \"uvx\",\n      \"args\": [\"mcp-server-grist\"],\n      \"env\": {\n        \"GRIST_API_KEY\": \"GRIST_API_KEY_VALUE\",\n        \"GRIST_API_URL\": \"https://docs.getgrist.com/api\"\n      }\n    }\n  }\n}"
       },
       {
         "nom": "Claude Code",
         "texte": "One command in the terminal.",
-        "code": "claude mcp add grist \\\n  -e GRIST_API_KEY=your_api_key \\\n  -e GRIST_API_URL=https://docs.getgrist.com/api \\\n  -- uvx mcp-server-grist"
+        "code": "claude mcp add grist \\\n  -e GRIST_API_KEY=GRIST_API_KEY_VALUE \\\n  -e GRIST_API_URL=https://docs.getgrist.com/api \\\n  -- uvx mcp-server-grist"
       },
       {
         "nom": "Other MCP clients",
@@ -389,7 +389,7 @@
       {
         "nom": "Docker",
         "texte": "For an isolated deployment.",
-        "code": "docker run -i --rm \\\n  -e GRIST_API_KEY=your_api_key \\\n  -e GRIST_API_URL=https://docs.getgrist.com/api \\\n  mcp/grist-mcp-server"
+        "code": "docker run -i --rm \\\n  -e GRIST_API_KEY=GRIST_API_KEY_VALUE \\\n  -e GRIST_API_URL=https://docs.getgrist.com/api \\\n  mcp/grist-mcp-server"
       }
     ],
     "demandes_titre": "What it can be asked",

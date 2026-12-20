@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-pack="maison">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -16,67 +16,86 @@
 <meta property="og:url" content="https://nic01asfr.github.io/mcp-server-grist/">
 <meta property="og:title" content="mcp-server-grist — un assistant IA dans les documents Grist">
 <meta property="og:description" content="Serveur MCP gratuit et open source pour Grist : un assistant IA comme Claude lit, interroge et structure les documents Grist, sur toute instance, avec une simple clé API.">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://nic01asfr.github.io/mcp-server-grist/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="mcp-server-grist — un assistant IA dans les documents Grist">
 <meta name="twitter:description" content="Serveur MCP gratuit et open source pour Grist : un assistant IA comme Claude lit, interroge et structure les documents Grist, sur toute instance, avec une simple clé API.">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "mcp-server-grist", "description": "Serveur MCP gratuit et open source pour Grist : un assistant IA comme Claude lit, interroge et structure les documents Grist, sur toute instance, avec une simple clé API.", "url": "https://nic01asfr.github.io/mcp-server-grist/", "inLanguage": "fr", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux", "softwareVersion": "0.2.2", "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "sameAs": ["https://github.com/nic01asFr/mcp-server-grist", "https://pypi.org/project/mcp-server-grist/"]}</script>
+<link rel="preload" href="https://nic01asfr.github.io/ds/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://nic01asfr.github.io/ds/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://nic01asfr.github.io/ds/maison.css">
 <style>
-:root { --fond: #FFFFFF; --surface: #FFFFFF; --surface-2: #F6F8F9; --texte: #222631; --texte-2: #555E74; --bord: #CFD5DE; --accent: #3E5DE7; --bouton: #3E5DE7; --bouton-texte: #FFFFFF; }
-@media (prefers-color-scheme: dark) { :root { --fond: #181B24; --surface: #222631; --surface-2: #222631; --texte: #EEF1F4; --texte-2: #DFE2EA; --bord: #4A5267; --accent: #A2B6FF; --bouton: #2845C1; --bouton-texte: #EDF0FF; } }
-:root[data-theme="grist"] { --fond: #FFFFFF; --surface: #FFFFFF; --surface-2: #DCF4EB; --texte: #262633; --texte-2: #494949; --bord: #D9D9D9; --accent: #017C51; --bouton: #16B378; --bouton-texte: #000000; }
-@media (prefers-color-scheme: dark) { :root[data-theme="grist"] { --fond: #161616; --surface: #1E1E1E; --surface-2: #102D1F; --texte: #F0F0F0; --texte-2: #CECECE; --bord: #353535; --accent: #16B378; --bouton: #16B378; --bouton-texte: #1E1E1E; } }
+:root[data-pack="maison"][data-theme="suite"]:not([data-mode]) { --kit-fond: #FFFFFF; --kit-surface: #FFFFFF; --kit-surface-2: #F6F8F9; --kit-texte: #222631; --kit-texte-2: #555E74; --kit-bord: #CFD5DE; --kit-accent: #3E5DE7; --kit-action: #3E5DE7; --kit-action-texte: #FFFFFF; }
+@media (prefers-color-scheme: dark) { :root[data-pack="maison"][data-theme="suite"]:not([data-mode]) { --kit-fond: #181B24; --kit-surface: #222631; --kit-surface-2: #222631; --kit-texte: #EEF1F4; --kit-texte-2: #DFE2EA; --kit-bord: #4A5267; --kit-accent: #A2B6FF; --kit-action: #2845C1; --kit-action-texte: #EDF0FF; } }
+:root[data-pack="maison"]:not([data-mode]) { --kit-fond: #FFFFFF; --kit-surface: #FFFFFF; --kit-surface-2: #DCF4EB; --kit-texte: #262633; --kit-texte-2: #494949; --kit-bord: #D9D9D9; --kit-accent: #017C51; --kit-action: #16B378; --kit-action-texte: #000000; }
+@media (prefers-color-scheme: dark) { :root[data-pack="maison"]:not([data-mode]) { --kit-fond: #161616; --kit-surface: #1E1E1E; --kit-surface-2: #102D1F; --kit-texte: #F0F0F0; --kit-texte-2: #CECECE; --kit-bord: #353535; --kit-accent: #16B378; --kit-action: #16B378; --kit-action-texte: #1E1E1E; } }
+:root { --marque-principale: #3E5DE7; --marque-coin: #16B378; color-scheme: light dark; }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--fond); color: var(--texte);
-  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
-a { color: var(--accent); }
-.bouton.creux, h3 a { color: var(--texte); }
+body { margin: 0; background: var(--kit-fond); color: var(--kit-texte);
+  font-family: var(--ff-texte); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--kit-accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--kit-focus); outline-offset: 2px; }
+.bouton.creux, h3 a { color: var(--kit-texte); }
+.v-entete { position: sticky; top: 0; z-index: 5; background: var(--kit-fond); border-bottom: 1px solid var(--kit-bord); }
+.v-entete .v-l { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; gap: .75rem; min-height: 64px; flex-wrap: wrap; }
+.v-marque, .v-nom { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-family: var(--ff-titre); font-weight: 700; font-size: 1.125rem; color: var(--kit-texte); text-decoration: none; }
+.v-nom { padding-left: .75rem; border-left: 1px solid var(--kit-bord); }
+.v-nom svg { color: var(--kit-texte-2); }
+.v-menu { display: flex; gap: .25rem; margin-left: auto; flex-wrap: wrap; align-items: center; }
+.v-menu a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .75rem; color: var(--kit-texte-2); text-decoration: none; font-size: .875rem; font-weight: 700; border-radius: var(--rayon-moyen); }
+.v-menu a:hover { color: var(--kit-texte); background: var(--kit-surface-2); }
+.v-menu a.v-langue { border: 1px solid var(--kit-bord); color: var(--kit-texte); }
+@media (max-width: 40rem) { .v-menu { margin-left: 0; width: 100%; } }
 main { max-width: 60rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
-h1, h2, h3 { font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0; }
+h1, h2, h3 { font-family: var(--ff-titre); font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0; }
 h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); letter-spacing: -.01em; }
 h2 { font-size: 1.5rem; margin-bottom: 1rem; }
 h3 { font-size: 1.1rem; margin-bottom: .5rem; }
-p { margin: 0 0 1rem; color: var(--texte-2); }
-section { margin-top: 4rem; }
-.eyebrow { font-size: .875rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 1.4rem; }
+p { margin: 0 0 1rem; color: var(--kit-texte-2); }
+section { margin-top: 4rem; scroll-margin-top: 80px; }
+.eyebrow { font-size: .875rem; letter-spacing: .08em; text-transform: uppercase; color: var(--kit-accent); font-weight: 700; margin-bottom: 1.4rem; }
 .pitch { font-size: 1.15rem; max-width: 42rem; margin-top: 1.2rem; }
 .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0; }
-.tag { font-size: .875rem; padding: .2rem .6rem; border-radius: 999px; border: 1px solid var(--bord); color: var(--texte-2); }
-.faits { display: flex; flex-wrap: wrap; gap: 1.4rem; font-size: .88rem; color: var(--texte-2); margin: 1.4rem 0; }
-.faits b { color: var(--texte); font-weight: 600; }
+.tag { font-size: .875rem; padding: .2rem .6rem; border-radius: var(--rayon-pastille); border: 1px solid var(--kit-bord); color: var(--kit-texte-2); }
+.faits { display: flex; flex-wrap: wrap; gap: 1.4rem; font-size: .9rem; color: var(--kit-texte-2); margin: 1.4rem 0; }
+.faits b { color: var(--kit-texte); font-weight: 600; }
 .boutons { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem; }
-.bouton { display: inline-block; padding: .55rem 1rem; border-radius: 6px; text-decoration: none; font-size: .92rem;
-  background: var(--bouton); color: var(--bouton-texte); font-weight: 600; }
-.bouton.creux { background: transparent; color: var(--texte); border: 1px solid var(--bord); }
-.themes { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: 1rem; font-size: .875rem; color: var(--texte-2); }
+.bouton { display: inline-flex; align-items: center; min-height: 44px; padding: .55rem 1.1rem; border-radius: var(--rayon-moyen); text-decoration: none; font-size: 1rem;
+  background: var(--kit-action); color: var(--kit-action-texte); font-weight: 700; border: 1px solid var(--kit-action); }
+.bouton.creux { background: transparent; color: var(--kit-texte); border: 1px solid var(--kit-bord-champ); font-weight: 600; }
+.themes { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: 1rem; font-size: .875rem; color: var(--kit-texte-2); }
 .themes[hidden] { display: none; }
-.themes button { font: inherit; padding: .2rem .7rem; border-radius: 999px; border: 1px solid var(--bord);
-  background: transparent; color: var(--texte); cursor: pointer; }
-.themes button[aria-pressed="true"] { background: var(--bouton); color: var(--bouton-texte); border-color: var(--bouton); }
+.themes button { font: inherit; min-height: 44px; padding: .2rem .9rem; border-radius: var(--rayon-pastille); border: 1px solid var(--kit-bord-champ);
+  background: transparent; color: var(--kit-texte); cursor: pointer; }
+.themes button[aria-pressed="true"] { background: var(--kit-action); color: var(--kit-action-texte); border-color: var(--kit-action); }
 .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
-.carte { background: var(--surface); border: 1px solid var(--bord); border-radius: 8px; padding: 1.2rem; }
+.carte { background: var(--kit-surface); border: 1px solid var(--kit-bord); border-radius: var(--rayon-moyen); padding: 1.2rem; }
 .carte p { margin: 0; }
-pre { background: var(--surface-2); border: 1px solid var(--bord); border-radius: 6px; padding: .9rem 1rem;
-  overflow-x: auto; font-size: .875rem; line-height: 1.5; }
-code { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: .85em; }
-p code, li code, td code { background: var(--surface); border: 1px solid var(--bord); border-radius: 4px; padding: .1rem .35rem; }
+pre { background: var(--kit-surface-2); border: 1px solid var(--kit-bord); border-radius: var(--rayon-moyen); padding: .9rem 1rem;
+  overflow-x: auto; font-size: .875rem; line-height: 1.5; color: var(--kit-texte); }
+code { font-family: var(--ff-chiffres, ui-monospace, monospace); font-size: .9em; }
+p code, li code, td code { background: var(--kit-surface); border: 1px solid var(--kit-bord); border-radius: var(--rayon-petit); padding: .1rem .35rem; }
 .tableau { overflow-x: auto; }
 .grille > *, main > section > div { min-width: 0; }
 pre { max-width: 100%; }
 table { width: 100%; border-collapse: collapse; font-size: .92rem; }
-th, td { text-align: left; vertical-align: top; padding: .6rem .5rem; border-bottom: 1px solid var(--bord); }
+th, td { text-align: left; vertical-align: top; padding: .6rem .5rem; border-bottom: 1px solid var(--kit-bord); }
 th { font-weight: 600; }
-td { color: var(--texte-2); }
-td:first-child { color: var(--texte); font-weight: 600; }
+td { color: var(--kit-texte-2); }
+td:first-child { color: var(--kit-texte); font-weight: 600; }
 ul.outils { list-style: none; padding: 0; margin: 0 0 1.6rem; columns: 2 18rem; column-gap: 2rem; }
-ul.outils li { break-inside: avoid; margin-bottom: .6rem; color: var(--texte-2); font-size: .92rem; }
-ul.outils li code { color: var(--texte); }
-ul.liste li { color: var(--texte-2); margin-bottom: .5rem; }
-.pied { max-width: 60rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; border-top: 1px solid var(--bord);
-  font-size: .875rem; color: var(--texte-2); }
+ul.outils li { break-inside: avoid; margin-bottom: .6rem; color: var(--kit-texte-2); font-size: .92rem; }
+ul.outils li code { color: var(--kit-texte); }
+ul.liste li { color: var(--kit-texte-2); margin-bottom: .5rem; }
+.pied { max-width: 60rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; border-top: 1px solid var(--kit-bord);
+  font-size: .875rem; color: var(--kit-texte-2); }
 </style>
-<script>(function () { try { var t = localStorage.getItem('mcp-server-grist-theme'); if (["grist", "suite"].indexOf(t) >= 0 && t !== 'suite') document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();</script>
+<script>(function () { try { var t = localStorage.getItem('mcp-server-grist-theme'); if (["grist", "suite"].indexOf(t) >= 0 && t !== 'grist') document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();</script>
 </head>
 <body>
+<header class="v-entete"><div class="v-l"><a class="v-marque" href="https://nic01asfr.github.io/"><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><rect x="1" y="1" width="8" height="8" rx="1.5" fill="var(--marque-coin)"/><rect x="11" y="1" width="8" height="8" rx="1.5" fill="var(--marque-principale)"/><rect x="1" y="11" width="8" height="8" rx="1.5" fill="var(--marque-principale)"/><rect x="11" y="11" width="8" height="8" rx="1.5" fill="var(--marque-principale)" opacity=".55"/></svg><span>nic01asFr</span></a><span class="v-nom">mcp-server-grist <svg viewBox="316 164 394 362" width="16" height="16" aria-hidden="true" role="img"><title>Grist</title><g transform="matrix(2.2207784,0,0,2.2207784,176.539,6.0918981)"><g><g transform="matrix(1.22035,0,0,1.18387,65.308,-105.803)"><path fill="currentColor" d="m 142.043,150.384 -22.092,0 c -10.194,0 -18.47,8.531 -18.47,19.039 l 0,18.972 22.266,0 c 10.098,0 18.296,-8.451 18.296,-18.86 l 0,-19.151 z" /></g><g transform="matrix(-1.22035,0,0,1.18387,299.993,-105.803)"><path fill="currentColor" d="m 142.043,150.384 -22.092,0 c -10.194,0 -18.47,8.531 -18.47,19.039 l 0,18.972 22.266,0 c 10.098,0 18.296,-8.451 18.296,-18.86 l 0,-19.151 z" /></g><g transform="matrix(-1.22035,0,0,1.18387,237.493,-47.8026)"><path fill="currentColor" fill-opacity=".7" d="m 142.043,150.384 -22.092,0 c -10.194,0 -18.47,8.531 -18.47,19.039 l 0,18.972 22.266,0 c 10.098,0 18.296,-8.451 18.296,-18.86 l 0,-19.151 z" /></g><g transform="matrix(-1.22035,0,0,1.18387,237.493,10.1974)"><path fill="currentColor" fill-opacity=".7" d="m 142.043,150.384 -22.092,0 c -10.194,0 -18.47,8.531 -18.47,19.039 l 0,18.972 22.266,0 c 10.098,0 18.296,-8.451 18.296,-18.86 l 0,-19.151 z" /></g><g transform="matrix(-1.22035,0,0,1.18387,299.993,-47.8026)"><path fill="currentColor" fill-opacity=".38" d="m 142.043,150.384 -22.092,0 c -10.194,0 -18.47,8.531 -18.47,19.039 l 0,18.972 22.266,0 c 10.098,0 18.296,-8.451 18.296,-18.86 l 0,-19.151 z" /></g><g transform="matrix(1.22035,0,0,1.18387,65.308,-47.8026)"><path fill="currentColor" fill-opacity=".38" d="m 142.043,150.384 -22.092,0 c -10.194,0 -18.47,8.531 -18.47,19.039 l 0,18.972 22.266,0 c 10.098,0 18.296,-8.451 18.296,-18.86 l 0,-19.151 z" /></g><g transform="matrix(-1.22035,0,0,1.18387,299.993,10.1974)"><path fill="currentColor" fill-opacity=".38" d="m 142.043,150.384 -22.092,0 c -10.194,0 -18.47,8.531 -18.47,19.039 l 0,18.972 22.266,0 c 10.098,0 18.296,-8.451 18.296,-18.86 l 0,-19.151 z" /></g><g transform="matrix(1.22035,0,0,1.18387,65.308,10.1974)"><path fill="currentColor" fill-opacity=".38" d="m 142.043,150.384 -22.092,0 c -10.194,0 -18.47,8.531 -18.47,19.039 l 0,18.972 22.266,0 c 10.098,0 18.296,-8.451 18.296,-18.86 l 0,-19.151 z" /></g></g></g></svg><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" role="img"><title>MCP</title><path fill="currentColor" d="M13.85 0a4.16 4.16 0 0 0-2.95 1.217L1.456 10.66a.835.835 0 0 0 0 1.18.835.835 0 0 0 1.18 0l9.442-9.442a2.49 2.49 0 0 1 3.541 0 2.49 2.49 0 0 1 0 3.541L8.59 12.97l-.1.1a.835.835 0 0 0 0 1.18.835.835 0 0 0 1.18 0l.1-.098 7.03-7.034a2.49 2.49 0 0 1 3.542 0l.049.05a2.49 2.49 0 0 1 0 3.54l-8.54 8.54a1.96 1.96 0 0 0 0 2.755l1.753 1.753a.835.835 0 0 0 1.18 0 .835.835 0 0 0 0-1.18l-1.753-1.753a.266.266 0 0 1 0-.394l8.54-8.54a4.185 4.185 0 0 0 0-5.9l-.05-.05a4.16 4.16 0 0 0-2.95-1.218c-.2 0-.401.02-.6.048a4.17 4.17 0 0 0-1.17-3.552A4.16 4.16 0 0 0 13.85 0m0 3.333a.84.84 0 0 0-.59.245L6.275 10.56a4.186 4.186 0 0 0 0 5.902 4.186 4.186 0 0 0 5.902 0L19.16 9.48a.835.835 0 0 0 0-1.18.835.835 0 0 0-1.18 0l-6.985 6.984a2.49 2.49 0 0 1-3.54 0 2.49 2.49 0 0 1 0-3.54l6.983-6.985a.835.835 0 0 0 0-1.18.84.84 0 0 0-.59-.245"/></svg></span><nav class="v-menu" aria-label="Sections"><a href="#publics">Une porte d&#x27;entrée par public</a><a href="#installer">Installer en une minute</a><a href="#outils">Les 54 outils</a><a class="v-langue" href="https://nic01asfr.github.io/mcp-server-grist/en/" hreflang="en">English</a></nav></div></header>
 <main>
 <p class="eyebrow">Serveur MCP pour Grist</p>
 <h1>Un assistant IA qui travaille dans les documents Grist</h1>
@@ -88,12 +107,11 @@ ul.liste li { color: var(--texte-2); margin-bottom: .5rem; }
 <a class="bouton creux" href="https://github.com/nic01asFr/mcp-server-grist">Le code</a>
 <a class="bouton creux" href="https://pypi.org/project/mcp-server-grist/">PyPI</a>
 <a class="bouton creux" href="llms.txt">Pour un agent (llms.txt)</a>
-<a class="bouton creux" href="https://nic01asfr.github.io/mcp-server-grist/en/" hreflang="en">English</a>
 </div>
-<div class="themes" id="themes" hidden role="group" aria-label="Couleurs"><span>Couleurs :</span><button type="button" data-choix="suite" aria-pressed="true">La Suite numérique</button><button type="button" data-choix="grist" aria-pressed="false">Grist</button></div>
-<script>(function () { var d = document.documentElement, defaut = 'suite', zone = document.getElementById('themes'); zone.hidden = false; function maj() { var actif = d.getAttribute('data-theme') || defaut; zone.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.choix === actif)); }); } zone.addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (!b) return; var c = b.dataset.choix; if (c === defaut) d.removeAttribute('data-theme'); else d.setAttribute('data-theme', c); try { localStorage.setItem('mcp-server-grist-theme', c); } catch (e) {} maj(); }); maj(); })();</script>
+<div class="themes" id="themes" hidden role="group" aria-label="Couleurs"><span>Couleurs :</span><button type="button" data-choix="suite" aria-pressed="false">La Suite numérique</button><button type="button" data-choix="grist" aria-pressed="true">Grist</button></div>
+<script>(function () { var d = document.documentElement, defaut = 'grist', zone = document.getElementById('themes'); zone.hidden = false; function maj() { var actif = d.getAttribute('data-theme') || defaut; zone.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.choix === actif)); }); } zone.addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (!b) return; var c = b.dataset.choix; if (c === defaut) d.removeAttribute('data-theme'); else d.setAttribute('data-theme', c); try { localStorage.setItem('mcp-server-grist-theme', c); } catch (e) {} maj(); }); maj(); })();</script>
 
-<section>
+<section id="publics">
 <h2>Une porte d&#x27;entrée par public</h2>
 <div class="grille">
 <div class="carte"><h3>Utilisateurs d&#x27;un assistant IA</h3><p>Cette page : installation pas à pas, exemples de demandes, ce qu&#x27;il faut savoir avant de brancher des données.</p></div>
@@ -111,19 +129,19 @@ ul.liste li { color: var(--texte-2); margin-bottom: .5rem; }
       &quot;command&quot;: &quot;uvx&quot;,
       &quot;args&quot;: [&quot;mcp-server-grist&quot;],
       &quot;env&quot;: {
-        &quot;GRIST_API_KEY&quot;: &quot;votre_clé_api&quot;,
+        &quot;GRIST_API_KEY&quot;: &quot;CLE_API_GRIST&quot;,
         &quot;GRIST_API_URL&quot;: &quot;https://grist.numerique.gouv.fr/api&quot;
       }
     }
   }
 }</code></pre></div>
 <div><h3>Claude Code</h3><p>Une commande dans le terminal.</p><pre><code>claude mcp add grist \
-  -e GRIST_API_KEY=votre_clé_api \
+  -e GRIST_API_KEY=CLE_API_GRIST \
   -e GRIST_API_URL=https://grist.numerique.gouv.fr/api \
   -- uvx mcp-server-grist</code></pre></div>
 <div><h3>Autre client MCP</h3><p>Commande uvx, argument mcp-server-grist, et les deux variables GRIST_API_KEY et GRIST_API_URL. Le serveur parle aussi HTTP (option --transport streamable-http).</p><pre><code>uvx mcp-server-grist</code></pre></div>
 <div><h3>Docker</h3><p>Pour un déploiement isolé.</p><pre><code>docker run -i --rm \
-  -e GRIST_API_KEY=votre_clé_api \
+  -e GRIST_API_KEY=CLE_API_GRIST \
   -e GRIST_API_URL=https://grist.numerique.gouv.fr/api \
   mcp/grist-mcp-server</code></pre></div>
 </section>
@@ -149,7 +167,7 @@ ul.liste li { color: var(--texte-2); margin-bottom: .5rem; }
 </table></div>
 </section>
 
-<section>
+<section id="outils">
 <h2>Les 54 outils</h2>
 <p>Rangés par usage. La référence détaille les paramètres de chacun. <a href="https://github.com/nic01asFr/mcp-server-grist/blob/official/docs/tools-reference.mdx">tools-reference.mdx</a></p>
 <h3>Consulter et exporter</h3>
